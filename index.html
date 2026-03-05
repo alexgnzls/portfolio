@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Portfolio</title>
+  <title>Alexandra Gayle Gonzales</title>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
   <style>
     :root {
@@ -93,8 +93,6 @@
     /* ── PAGES ── */
     .page { display: none; min-height: 100vh; padding-top: 56px; }
     .page.active { display: block; }
-
-    /* home needs flex */
     #home.active { display: flex; flex-direction: column; }
     #contact.active { display: flex; flex-direction: column; }
 
@@ -104,19 +102,6 @@
     .cs-yellow { flex: 1; background: var(--yellow); }
     .cs-blue   { flex: 1; background: var(--blue); }
     .cs-black  { flex: 1; background: var(--black); }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .anim { opacity: 0; }
-    .page.active .anim { animation: fadeUp 0.5s ease forwards; }
-    .anim-d1 { animation-delay: 0.05s; }
-    .anim-d2 { animation-delay: 0.18s; }
-    .anim-d3 { animation-delay: 0.30s; }
-    .anim-d4 { animation-delay: 0.42s; }
 
     /* ══════════════════════════════
        HOME
@@ -136,10 +121,7 @@
       justify-content: center;
       gap: 32px;
       border-right: 6px solid var(--black);
-      position: relative;
     }
-
-
 
     .home-eyebrow {
       font-family: 'IBM Plex Mono', monospace;
@@ -183,8 +165,6 @@
       justify-content: center;
       align-items: center;
       padding: 52px;
-      position: relative;
-      overflow: hidden;
       gap: 32px;
     }
 
@@ -207,11 +187,7 @@
       margin-bottom: 3px;
     }
 
-    .home-right-info .value {
-      color: var(--white);
-      font-weight: 300;
-      font-size: 13px;
-    }
+    .home-right-info .value { color: var(--white); font-weight: 300; font-size: 13px; }
 
     /* ══════════════════════════════
        ABOUT
@@ -222,7 +198,6 @@
       padding: 80px 48px;
       display: grid;
       grid-template-columns: 260px 1fr;
-      gap: 0;
     }
 
     .about-sidebar {
@@ -357,7 +332,6 @@
 
     .project-card:hover { transform: scale(0.99); }
     .project-card:hover .project-arrow { opacity: 1; transform: translate(0,0); }
-
     .project-card.yellow-card { background: var(--yellow); }
     .project-card.blue-card   { background: var(--blue); }
     .project-card.red-card    { background: var(--red); }
@@ -449,18 +423,9 @@
 
     .contact-heading span { color: var(--red); }
 
-    .contact-divider {
-      width: 72px; height: 6px;
-      background: var(--yellow);
-      margin: 0 auto 52px;
-    }
+    .contact-divider { width: 72px; height: 6px; background: var(--yellow); margin: 0 auto 52px; }
 
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      max-width: 520px;
-    }
+    .contact-links { display: flex; flex-direction: column; width: 100%; max-width: 520px; }
 
     .contact-link {
       display: flex;
@@ -510,10 +475,11 @@
 
       .projects-wrap { padding: 48px 28px; }
       .projects-grid { grid-template-columns: 1fr; }
+      .projects-header { flex-direction: column; align-items: flex-start; gap: 8px; }
       .projects-header h2 { font-size: 48px; }
 
       .contact-body { padding: 60px 28px; }
-      .contact-heading { font-size: 60px; }
+      .contact-heading { font-size: 56px; }
     }
   </style>
 </head>
@@ -522,7 +488,6 @@
   <!-- NAV -->
   <nav>
     <div class="nav-logo">
-      <!-- pencil icon -->
       <svg viewBox="0 0 24 24">
         <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
       </svg>
@@ -542,20 +507,16 @@
       <div class="cs-blue"></div><div class="cs-black"></div>
     </div>
     <div class="home-hero">
-
       <div class="home-left">
-        <div class="home-eyebrow anim anim-d1">CS Student · Creative · Designer</div>
-        <h1 class="home-name anim anim-d2">
-          Alexandra<br>Gayle<br><em>Gonzales</em>
-        </h1>
-        <div class="home-cta anim anim-d3">
+        <div class="home-eyebrow">CS Student · Creative · Designer</div>
+        <h1 class="home-name">Alexandra<br>Gayle<br><em>Gonzales</em></h1>
+        <div class="home-cta">
           <button class="btn btn-primary" data-tab="projects">View Work</button>
           <button class="btn btn-secondary" data-tab="contact">Get In Touch</button>
         </div>
       </div>
-
       <div class="home-right">
-        <div class="bauhaus-graphic anim anim-d1">
+        <div class="bauhaus-graphic">
           <svg viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
             <circle cx="170" cy="170" r="130" fill="none" stroke="#d62828" stroke-width="3"/>
             <rect x="40" y="40" width="130" height="130" fill="#1a3a6b" opacity="0.9"/>
@@ -567,7 +528,7 @@
             <rect x="170" y="40" width="130" height="130" fill="none" stroke="#f5f2eb" stroke-width="2" opacity="0.18"/>
           </svg>
         </div>
-        <div class="home-right-info anim anim-d2">
+        <div class="home-right-info">
           <div class="block">
             <div class="label">Currently</div>
             <div class="value">DLSU – BS Computer Science</div>
@@ -582,7 +543,6 @@
           </div>
         </div>
       </div>
-
     </div>
   </div>
 
@@ -593,8 +553,7 @@
       <div class="cs-blue"></div><div class="cs-black"></div>
     </div>
     <div class="about-wrap">
-
-      <div class="about-sidebar anim anim-d1">
+      <div class="about-sidebar">
         <h2>About<br><span>Me.</span></h2>
         <p>I'm a Computer Science student at De La Salle University, majoring in Software Technology. I care deeply about how things look and how they feel to use — bridging the gap between design and development.</p>
         <p>Outside of code, I design for organizations and events. Good design, to me, is functional and always a little bold.</p>
@@ -607,12 +566,10 @@
           <span class="tag">HTML/CSS</span>
           <span class="tag">MySQL</span>
         </div>
-
         <div class="skill-cat">Frameworks</div>
         <div class="tag-list">
           <span class="tag blue">JavaFX</span>
         </div>
-
         <div class="skill-cat">Tools</div>
         <div class="tag-list">
           <span class="tag yellow">Figma</span>
@@ -621,8 +578,7 @@
         </div>
       </div>
 
-      <div class="about-main anim anim-d2">
-
+      <div class="about-main">
         <div class="section-title">Education</div>
         <div class="timeline">
           <div class="tl-item">
@@ -659,18 +615,36 @@
             <div class="tl-year">2025–Now</div>
             <div class="tl-dot"></div>
             <div class="tl-body">
-              <div class="tl-title">UI/UX Designer</div>
-              <div class="tl-org">CCINFOM / CCAPDEV – DLSU</div>
-              <div class="tl-desc">Led end-to-end UX for two academic apps: e-vehicle rental platform UVR! and food review web app Taft Eats. Delivered design systems, wireframes, and high-fidelity prototypes.</div>
+              <div class="tl-title">UI/UX Designer – CCAPDEV</div>
+              <div class="tl-org">De La Salle University – Manila</div>
+              <div class="tl-desc">Spearheaded UI/UX design for food review web app "Taft Eats." Led end-to-end UX from user flow mapping and wireframing to high-fidelity prototyping. Designed a cohesive design system and architected optimized transaction flows to minimize user friction. Conducted usability feedback sessions iteratively with the team.</div>
             </div>
           </div>
           <div class="tl-item">
             <div class="tl-year">2025–Now</div>
             <div class="tl-dot"></div>
             <div class="tl-body">
-              <div class="tl-title">Creatives Officer</div>
-              <div class="tl-org">ACM Student Chapter & GDG on Campus – DLSU</div>
-              <div class="tl-desc">Designing organizational merchandise and visual assets for both tech student orgs.</div>
+              <div class="tl-title">Creatives Officer – ACM Student Chapter</div>
+              <div class="tl-org">De La Salle University – Manila</div>
+              <div class="tl-desc">Designing organizational merchandise for the DLSU ACM Student Chapter.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2025–Now</div>
+            <div class="tl-dot"></div>
+            <div class="tl-body">
+              <div class="tl-title">Creatives Officer – Google Developer Group on Campus</div>
+              <div class="tl-org">De La Salle University – Manila</div>
+              <div class="tl-desc">Designing organizational merchandise for GDG on Campus DLSU.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2025</div>
+            <div class="tl-dot"></div>
+            <div class="tl-body">
+              <div class="tl-title">UI/UX Designer – CCINFOM</div>
+              <div class="tl-org">De La Salle University – Manila</div>
+              <div class="tl-desc">Collaborated on the UI/UX design of e-vehicle rental app "UVR!", contributing visual concepts and design feedback. Assisted in frontend implementation using JavaFX and Scene Builder, ensuring a cohesive user experience aligned with system logic and database constraints.</div>
             </div>
           </div>
           <div class="tl-item">
@@ -714,7 +688,6 @@
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -726,17 +699,17 @@
       <div class="cs-blue"></div><div class="cs-black"></div>
     </div>
     <div class="projects-wrap">
-      <div class="projects-header anim anim-d1">
+      <div class="projects-header">
         <h2>Pro<span>jects.</span></h2>
         <p>Selected Work · 2023–2025</p>
       </div>
-      <div class="projects-grid anim anim-d2">
+      <div class="projects-grid">
 
         <a class="project-card" href="https://github.com/nomjie33/DB-APP-INFOM" target="_blank">
           <div class="project-num">01</div>
           <span class="project-tag">UI/UX · JavaFX · Scene Builder</span>
           <div class="project-title">UVR!<br>E-Vehicle Rental</div>
-          <div class="project-desc">Collaborative UI/UX design and frontend implementation for an electric vehicle rental app. Built visual concepts and integrated elements using JavaFX and Scene Builder.</div>
+          <div class="project-desc">Collaborative UI/UX design and frontend implementation for an electric vehicle rental app. Contributed visual concepts and integrated elements using JavaFX and Scene Builder.</div>
           <div class="project-stack">
             <span class="p-tag">Figma</span>
             <span class="p-tag">JavaFX</span>
@@ -777,7 +750,7 @@
           <div class="project-num">04</div>
           <span class="project-tag">Org Branding · DLSU</span>
           <div class="project-title">ACM & GDG<br>On Campus</div>
-          <div class="project-desc">Ongoing creatives work for two of DLSU's premier tech student organizations — designing merchandise and visual assets that represent their brand and community.</div>
+          <div class="project-desc">Ongoing creatives work for two of DLSU's premier tech student organizations — designing merchandise that represents their brand and community.</div>
           <div class="project-stack">
             <span class="p-tag">Figma</span>
             <span class="p-tag">Merchandise</span>
@@ -796,9 +769,9 @@
       <div class="cs-blue"></div><div class="cs-black"></div>
     </div>
     <div class="contact-body">
-      <div class="contact-heading anim anim-d1">Contact <span>Me!</span></div>
-      <div class="contact-divider anim anim-d2"></div>
-      <div class="contact-links anim anim-d3">
+      <div class="contact-heading">Contact <span>Me!</span></div>
+      <div class="contact-divider"></div>
+      <div class="contact-links">
         <a class="contact-link" href="mailto:alexandragayleg@gmail.com">
           <div class="cl-icon">
             <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
@@ -831,31 +804,22 @@
   </div>
 
   <script>
-    const tabs = document.querySelectorAll('.nav-tab');
-    const pages = document.querySelectorAll('.page');
-
     function switchTab(tabId) {
-      tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
-      pages.forEach(p => {
-        const wasActive = p.classList.contains('active');
-        const willBeActive = p.id === tabId;
-        p.classList.toggle('active', willBeActive);
-
-        // reset animations on newly activated page
-        if (!wasActive && willBeActive) {
-          p.querySelectorAll('.anim').forEach(el => {
-            el.style.animation = 'none';
-            el.style.opacity = '0';
-            void el.offsetWidth;
-            el.style.animation = '';
-            el.style.opacity = '';
-          });
-        }
+      document.querySelectorAll('.nav-tab').forEach(function(t) {
+        t.classList.toggle('active', t.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.page').forEach(function(p) {
+        p.classList.toggle('active', p.id === tabId);
       });
     }
 
-    tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
-    document.querySelectorAll('button[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('.nav-tab').forEach(function(t) {
+      t.addEventListener('click', function() { switchTab(t.dataset.tab); });
+    });
+
+    document.querySelectorAll('button[data-tab]').forEach(function(b) {
+      b.addEventListener('click', function() { switchTab(b.dataset.tab); });
+    });
   </script>
 </body>
 </html>
